@@ -200,7 +200,7 @@ function painel(){
  const tile=(l,meta,real,mA,inv)=>`<div class="kpi"><small>${l} · meta do ano</small><b>${k(meta)}</b><div class="bar"><i style="width:${has?Math.max(0,Math.min(100,real/meta*100)):0}%"></i></div><small>${has?`<span class="dot ${dotc(mA,real,inv)}"></span>Realizado ${k(real)} até ${MO()[L].n.toLowerCase()} · meta acumulada ${k(mA)}`:'Lance o primeiro mês para ver o realizado'}</small></div>`;
  const getM={fat:fatM,rec:recM,sai:saiM,tr:trM},getR={fat:rFat,rec:rRec,sai:rSai,tr:rTr};
  const vals=MO().map((m,i)=>({m:getM[metric](i),r:getR[metric](i)}));const mx=Math.max(...vals.map(v=>Math.max(v.m,v.r||0)))*1.08||1;
- const ind=[["Faturamento acumulado",mf,rf,0,k,"Sofia"],["Recebimento acumulado",mr,rr,0,k,"Marina"],["Saídas acumuladas (teto)",ms,rs,1,k,"Marina"],["Caixa gerado acumulado",mc,rc,0,k,"Marina"],["Tratamentos fechados",mt,rt,0,v=>nf.format(v),"Sofia"]];
+ const ind=[["Faturamento acumulado",mf,rf,0,k,"Ketlin"],["Recebimento acumulado",mr,rr,0,k,"Sofia"],["Saídas acumuladas (teto)",ms,rs,1,k,"Sofia"],["Caixa gerado acumulado",mc,rc,0,k,"Sofia"],["Tratamentos fechados",mt,rt,0,v=>nf.format(v),"Ketlin"]];
  const lr=has?(ST.real[L]||{}):{},cm=sc==='R'?15:12;
  const lv=D().lev[sc],lmx=Math.max(...lv.map(x=>+x[2]))||1,F=D().fun[sc];
  const fe=(n,show)=>EN(`fun.${sc}.${n}`,show);
@@ -219,7 +219,7 @@ function painel(){
  <div class="panel"><h3>Indicadores de desempenho</h3><p class="mute" style="margin:6px 0 10px">Verde: na meta. Amarelo: até 5% fora. Vermelho: mais de 5% fora. Comparação com a meta acumulada até o último mês lançado${has?` (${esc(MO()[L].n.toLowerCase())})`:''}.</p>
  <table class="stack"><thead><tr><th>Indicador</th><th class="n">Meta acumulada</th><th class="n">Realizado</th><th>Status</th><th>Responsável</th></tr></thead><tbody>
  ${ind.map(([l,m,r,inv,f,q])=>`<tr><td>${l}</td><td class="n">${has?f(m):'–'}</td><td class="n">${has?f(r):'–'}</td><td>${has?`<span class="dot ${dotc(m,r,inv)}"></span>`+(inv?(r<=m?'No teto':'Acima do teto'):(r>=m?'Na meta':Math.round(r/m*100)+'% da meta')):'<span class="dot"></span>Sem dados'}</td><td>${q}</td></tr>`).join('')}
- ${[['Cancelamento (último mês)','canc',cm,'Sofia'],['Inadimplência (último mês)','inad',3,'Marina']].map(([l,f,lim,q])=>{const v=num(lr[f]);return `<tr><td>${l}</td><td class="n">até ${lim}%</td><td class="n">${v!=null?String(v).replace('.',',')+'%':'–'}</td><td>${v!=null?`<span class="dot ${dotc(lim,v,1)}"></span>`+(v<=lim?'Na meta':'Acima'):'<span class="dot"></span>Sem dados'}</td><td>${q}</td></tr>`}).join('')}
+ ${[['Cancelamento (último mês)','canc',cm,'Ketlin'],['Inadimplência (último mês)','inad',3,'Sofia']].map(([l,f,lim,q])=>{const v=num(lr[f]);return `<tr><td>${l}</td><td class="n">até ${lim}%</td><td class="n">${v!=null?String(v).replace('.',',')+'%':'–'}</td><td>${v!=null?`<span class="dot ${dotc(lim,v,1)}"></span>`+(v<=lim?'Na meta':'Acima'):'<span class="dot"></span>Sem dados'}</td><td>${q}</td></tr>`}).join('')}
  </tbody></table></div>
  <div class="grid2">
  <div class="panel"><h3>De onde vem o crescimento: ${k(lv.reduce((s,x)=>s+ +x[2],0))} a mais que 2026</h3>${lv.map((x,j)=>`<div class="hrow"><div><div>${E(`lev.${sc}.${j}.0`)}</div><small class="mute">${E(`lev.${sc}.${j}.1`)}</small><div class="hbar" style="margin-top:6px"><i style="width:${x[2]/lmx*100}%;background:var(--acc)"></i></div></div><b style="text-align:right">${EN(`lev.${sc}.${j}.2`,k(+x[2]))}</b></div>`).join('')}<p class="note">Divisão proposta do crescimento, calculada com o ticket médio de set/26 (R$ 2.969).</p></div>
@@ -359,7 +359,7 @@ function fun(){
  document.querySelectorAll('[data-delp]').forEach(b=>b.onclick=()=>{const j=+b.dataset.delp,n=D().people[j];D().people.splice(j,1);if(fQ===n)fQ='';setDirty();all()});
 }
 let SET26={};
-const GRP=[['folha','Folha e encargos','Marina'],['diar','Diárias profissionais','Sofia'],['lab','Laboratório protético','Sofia'],['mat','Materiais odontológicos','Marina e Sofia'],['imp','Impostos','Marina'],['mkt','Marketing, eventos e brindes','Monsirrac'],['adm','Administrativo e sistemas','Marina'],['est','Estrutura, limpeza e manutenção','Marina'],['div','Gastos diversos e copa','Marina']];
+const GRP=[['folha','Folha e encargos','Sofia'],['diar','Diárias profissionais','Ketlin'],['lab','Laboratório protético','Ketlin'],['mat','Materiais odontológicos','Sofia e Ketlin'],['imp','Impostos','Sofia'],['mkt','Marketing, eventos e brindes','Monsirrac'],['adm','Administrativo e sistemas','Sofia'],['est','Estrutura, limpeza e manutenção','Sofia'],['div','Gastos diversos e copa','Sofia']];
 function desp(){if(!unl){lockBox('despesas');return}desp0();finBar('despesas')}
 function desp0(){
  const yr=g=>(GK[g]||[g]).reduce((s,l)=>s+sum12(i=>P(l,i)),0),tot=GRP.reduce((s,g)=>s+yr(g[0]),0),mx=Math.max(...GRP.map(g=>Math.max(yr(g[0])/12,SET26[g[0]]||0)))||1;
